@@ -1,0 +1,57 @@
+{
+  "id": "com.example.platform-billing-app",
+  "version": "0.0.1",
+  "name": "Platform Billing",
+  "icon": "",
+  "permissions": [
+    {
+      "permission": "customer_read",
+      "purpose": "Read customer data for billing dashboard"
+    },
+    {
+      "permission": "customer_write",
+      "purpose": "Create and manage customer objects for connected accounts"
+    },
+    {
+      "permission": "invoice_read",
+      "purpose": "Read invoice data for billing status"
+    },
+    {
+      "permission": "invoice_write",
+      "purpose": "Create, finalize, send, and void invoices"
+    },
+    {
+      "permission": "charge_read",
+      "purpose": "Read application fee data for fee aggregation"
+    },
+    {
+      "permission": "tax_id_write",
+      "purpose": "Add tax IDs to customer records"
+    }
+  ],
+  "app_backend": {
+    "url": "https://your-backend.vercel.app"
+  },
+  "ui_extension": {
+    "views": [
+      {
+        "viewport": "stripe.dashboard.home.overview",
+        "component": "BillingDashboard"
+      },
+      {
+        "viewport": "stripe.dashboard.customer.detail",
+        "component": "AccountDetail"
+      }
+    ],
+    "content_security_policy": {
+      "connect-src": [
+        "https://your-backend.vercel.app"
+      ],
+      "image-src": []
+    }
+  },
+  "post_install_action": {
+    "type": "external",
+    "url": "https://your-backend.vercel.app/setup"
+  }
+}
